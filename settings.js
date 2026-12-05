@@ -23,10 +23,10 @@ const settings = {
         // "./profiles/mercury.json",
         // "./profiles/andy-4.json", // Supports up to 75 messages!
 
-        // using more than 1 profile requires you to /msg each bot indivually
         // individual profiles override values from the base profile
     ],
 
+    "public_chat_radius": 32, // block distance for ordinary player chat; 0 disables public replies
     "load_memory": false, // load memory from previous session
     "init_message": "Respond with hello world and your name", // sends to all on spawn
     "only_chat_with": [], // users that the bots listen to and send general messages to. if empty it will chat publicly

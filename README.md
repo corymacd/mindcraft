@@ -57,6 +57,8 @@ Prismarine Viewer 1.33.0 ships render assets through 1.21.4. On 26.1 the agent o
 
 Run `npm run start:pair` to bring Aime and Luna online together using GPT-6 Luna and the same OpenAI key. Aime's test profile includes her Minecraft character prompt. Each bot keeps its own player identity and conversation history. The default launch uses this test pair. To select the standalone Qwen profile, use `npm start -- --profiles ./profiles/aime.json`. Set `MCAI_MEMORY_URL` to the mcai memory service to retrieve Aime’s indexed character references on each conversational turn. Use `npm run start:luna` to launch Luna alone.
 
+Press **T** to speak to bots within 32 blocks. Start with a name, such as `Aime, what are you carrying?`, to address one nearby bot. An unaddressed message reaches every nearby bot. Whispers (`/w Luna hello`) reach the named bot anywhere. Adjust `public_chat_radius` in `settings.js` to change the distance.
+
 To start a visible exchange, whisper this command in Minecraft:
 
 ```text

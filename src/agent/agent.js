@@ -1,3 +1,4 @@
+import { hearsPublicChat } from './proximity_chat.js';
 import { History } from './history.js';
 import { Coder } from './coder.js';
 import { VisionInterpreter } from './vision/vision_interpreter.js';
@@ -188,9 +189,8 @@ export class Agent {
         this.bot.on('whisper', respondFunc);
         
         this.bot.on('chat', (username, message) => {
-            if (serverProxy.getNumOtherAgents() > 0) return;
-            // only respond to open chat messages when there are no other agents
-            respondFunc(username, message);
+            if (hearsPublicChat(this.bot, username, message, serverProxy.getAgents(), settings.public_chat_radius))
+                respondFunc(username, message);
         });
 
         // Set up auto-eat
