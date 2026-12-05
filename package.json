@@ -49,7 +49,8 @@
         "test:26.1": "node --env-file-if-exists=.env scripts/smoke-26.1.js",
         "test:embeddings": "node --env-file-if-exists=.env scripts/check-embeddings.js",
         "start:luna": "npm start -- --profiles ./profiles/luna.json",
-        "start:luna-pair": "npm start -- --profiles ./profiles/luna.json ./profiles/luna2.json"
+        "start:luna-pair": "npm run start:pair",
+        "start:pair": "npm start -- --profiles ./profiles/aime-test.json ./profiles/luna.json"
     },
     "engines": {
         "node": ">=22.12.0"

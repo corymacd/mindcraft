@@ -22,7 +22,7 @@ Do not connect this bot to public servers with coding enabled. This project allo
 
 - [Minecraft Java Edition](https://www.minecraft.net/en-us/store/minecraft-java-bedrock-edition-pc) (this fork targets Java 26.1, protocol 775)
 - [Node.js Installed](https://nodejs.org/) (Node 22 LTS, version 22.12 or newer)
-- An OpenAI API key for the default embedding profile and a running OpenAI-compatible local chat endpoint for Aime.
+- An OpenAI API key for the default GPT-6 Luna pair. The optional Qwen profile also needs a running local inference endpoint.
 
 > [!Important]
 > If installing node on windows, ensure you check `Automatically install the necessary tools`
@@ -35,7 +35,7 @@ Do not connect this bot to public servers with coding enabled. This project allo
 
 2. Clone this fork with `git clone https://github.com/corymacd/mindcraft.git`.
 
-3. The default Aime profile uses local Qwen for chat and generated actions, and OpenAI `text-embedding-3-small` for retrieval. Create a private `.env` in the checkout and set `OPENAI_API_KEY`. Set `MINECRAFT_HOST` to your server. The local chat endpoint defaults to `http://127.0.0.1:8082/v1` with model ID `qwen4-iq4-xs`. Override these with `MINDCRAFT_CHAT_URL` and `MINDCRAFT_CHAT_MODEL` to select a running local model or adapter. Compose uses the host gateway for inference by default.
+3. The default pair uses GPT-6 Luna for chat and generated actions and OpenAI `text-embedding-3-small` for example and tool retrieval. Create a private `.env` in the checkout and set `OPENAI_API_KEY`. Set `MINECRAFT_HOST` to your server. The local chat endpoint defaults to `http://127.0.0.1:8082/v1` with model ID `qwen4-iq4-xs`. Override these with `MINDCRAFT_CHAT_URL` and `MINDCRAFT_CHAT_MODEL` to select a running local model or adapter. Compose uses the host gateway for inference by default.
 
 4. In terminal/command prompt, run `npm ci --omit=optional` for headless play on 26.1
 
@@ -53,9 +53,17 @@ If you encounter issues, check the [FAQ](https://github.com/mindcraft-bots/mindc
 Prismarine Viewer 1.33.0 ships render assets through 1.21.4. On 26.1 the agent observes the world through Mineflayer. Browser rendering and camera-based vision require a viewer with 26.1 assets.
 
 # Configuration
-## Luna test bots
+## Aime and Luna
 
-From the checkout, use `npm run start:luna` for Luna or `npm run start:luna-pair` for Luna and Luna2 together. Each uses GPT-6 Luna for conversation and coding, and text-embedding-3-small for retrieval. Both read the existing `OPENAI_API_KEY` and keep separate Minecraft identities and bot directories. With both online, address them individually, for example `/msg Luna what are you carrying?` and `/msg Luna2 where are you standing?`.
+Run `npm run start:pair` to bring Aime and Luna online together using GPT-6 Luna and the same OpenAI key. Aime's test profile includes her Minecraft character prompt. Each bot keeps its own player identity and conversation history. The default launch uses this test pair. To select the standalone Qwen profile, use `npm start -- --profiles ./profiles/aime.json`. Set `MCAI_MEMORY_URL` to the mcai memory service to retrieve Aime’s indexed character references on each conversational turn. Use `npm run start:luna` to launch Luna alone.
+
+To start a visible exchange, whisper this command in Minecraft:
+
+```text
+/msg Aime !startConversation("Luna", "What should we plant first?")
+```
+
+MindServer routes the messages between bots. With `chat_bot_messages` and `chat_ingame` enabled, the opening message and subsequent replies appear in game chat. Whisper `!endConversation("Luna")` to Aime to end the exchange.
 
 ## Model Customization
 

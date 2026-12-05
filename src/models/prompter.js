@@ -1,4 +1,5 @@
 import { readFileSync, mkdirSync, writeFileSync} from 'fs';
+import { characterContext } from './character_memory.js';
 import { Examples } from '../utils/examples.js';
 import { getCommandDocs } from '../agent/commands/index.js';
 import { SkillLibrary } from "../agent/library/skill_library.js";
@@ -43,6 +44,10 @@ export class Prompter {
         }
         // base overrides default, individual overrides base
 
+        if (this.profile.character) {
+            this.profile.conversing = this.profile.character + '\n\n' + this.profile.conversing;
+            this.profile.coding = this.profile.character + '\n\n' + this.profile.coding;
+        }
         this.convo_examples = null;
         this.coding_examples = null;
         
@@ -223,6 +228,7 @@ export class Prompter {
 
             let prompt = this.profile.conversing;
             prompt = await this.replaceStrings(prompt, messages, this.convo_examples);
+            prompt += await characterContext(this.profile, messages, settings.host + ":" + settings.port);
             let generation;
 
             try {

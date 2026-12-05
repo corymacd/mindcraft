@@ -2,6 +2,7 @@ services:
   mindcraft:
     build: .
     environment:
+      MCAI_MEMORY_URL: ${MCAI_CONTAINER_MEMORY_URL:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       MINECRAFT_HOST: ${MINECRAFT_HOST:-host.docker.internal}
       MINDCRAFT_CHAT_URL: ${MINDCRAFT_CHAT_URL:-http://host.docker.internal:8082/v1}
