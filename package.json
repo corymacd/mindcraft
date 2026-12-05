@@ -47,7 +47,9 @@
         "reinstall": "npm run clean:modules && npm install",
         "clean:modules": "node -e \"const fs=require('fs');const p=require('path');['node_modules'].forEach(f=>{if(fs.existsSync(f)){if(fs.lstatSync(f).isDirectory()){fs.rmSync(f,{recursive:true,force:true});}else{fs.unlinkSync(f);}}});\"",
         "test:26.1": "node --env-file-if-exists=.env scripts/smoke-26.1.js",
-        "test:embeddings": "node --env-file-if-exists=.env scripts/check-embeddings.js"
+        "test:embeddings": "node --env-file-if-exists=.env scripts/check-embeddings.js",
+        "start:luna": "npm start -- --profiles ./profiles/luna.json",
+        "start:luna-pair": "npm start -- --profiles ./profiles/luna.json ./profiles/luna2.json"
     },
     "engines": {
         "node": ">=22.12.0"

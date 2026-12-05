@@ -53,6 +53,10 @@ If you encounter issues, check the [FAQ](https://github.com/mindcraft-bots/mindc
 Prismarine Viewer 1.33.0 ships render assets through 1.21.4. On 26.1 the agent observes the world through Mineflayer. Browser rendering and camera-based vision require a viewer with 26.1 assets.
 
 # Configuration
+## Luna test bots
+
+From the checkout, use `npm run start:luna` for Luna or `npm run start:luna-pair` for Luna and Luna2 together. Each uses GPT-6 Luna for conversation and coding, and text-embedding-3-small for retrieval. Both read the existing `OPENAI_API_KEY` and keep separate Minecraft identities and bot directories. With both online, address them individually, for example `/msg Luna what are you carrying?` and `/msg Luna2 where are you standing?`.
+
 ## Model Customization
 
 You can configure project details in `settings.js`. [See file.](settings.js)
