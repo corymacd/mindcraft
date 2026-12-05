@@ -1,0 +1,16 @@
+diff --git a/node_modules/mineflayer/lib/plugins/digging.js b/node_modules/mineflayer/lib/plugins/digging.js
+index 496cf63..813a667 100644
+--- a/node_modules/mineflayer/lib/plugins/digging.js
++++ b/node_modules/mineflayer/lib/plugins/digging.js
+@@ -247,8 +247,11 @@ function inject (bot) {
++    if (block.material === 'incorrect_for_wooden_tool')
++      block.material = 'mineable/pickaxe'
++
+     const creative = bot.game.gameMode === 'creative'
+     return block.digTime(
+       type,
+       creative,
+       ['water', 'flowing_water'].includes(bot._getBlockAtEyeLevel()?.name),
+       !bot.entity.onGround,
+       enchantments,
+       bot.entity.effects

@@ -1,0 +1,12 @@
+{
+    "name": "Aime",
+    "model": {
+        "api": "vllm",
+        "model": "qwen4-iq4-xs",
+        "url": "http://127.0.0.1:8082/v1"
+    },
+    "embedding": {
+        "api": "openai",
+        "model": "text-embedding-3-small"
+    }
+}

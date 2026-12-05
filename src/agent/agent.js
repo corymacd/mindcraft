@@ -11,7 +11,7 @@ import { MemoryBank } from './memory_bank.js';
 import { SelfPrompter } from './self_prompter.js';
 import convoManager from './conversation.js';
 import { handleTranslation, handleEnglishTranslation } from '../utils/translator.js';
-import { addBrowserViewer } from './vision/browser_viewer.js';
+import { addBrowserViewer, canRender } from './vision/browser_viewer.js';
 import { serverProxy, sendOutputToServer } from './mindserver_proxy.js';
 import settings from './settings.js';
 import { Task } from './tasks/tasks.js';
@@ -109,9 +109,15 @@ export class Agent {
         this.bot.once('spawn', async () => {
             try {
                 clearTimeout(spawnTimeout);
-                addBrowserViewer(this.bot, count_id);
-                console.log('Initializing vision intepreter...');
-                this.vision_interpreter = new VisionInterpreter(this, settings.allow_vision);
+                await addBrowserViewer(this.bot, count_id);
+                let camera;
+                if ((settings.allow_vision || settings.render_bot_view) && !canRender(this.bot.version)) {
+                    console.warn(`Viewer assets unavailable for Minecraft ${this.bot.version}. Continuing with game observations.`);
+                } else if (settings.allow_vision) {
+                    const { Camera } = await import('./vision/camera.js');
+                    camera = new Camera(this.bot, './bots/' + this.name + '/screenshots/');
+                }
+                this.vision_interpreter = new VisionInterpreter(this, camera);
 
                 // wait for a bit so stats are not undefined
                 await new Promise((resolve) => setTimeout(resolve, 1000));

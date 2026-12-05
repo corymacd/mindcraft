@@ -3,3 +3,5 @@ node_modules
 bots/*/
 !bots/*
 keys.json
+.env
+.git

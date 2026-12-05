@@ -15,14 +15,14 @@
 </p>
 
 > [!Caution]
-Do not connect this bot to public servers with coding enabled. This project allows an LLM to write/execute code on your computer. The code is sandboxed, but still vulnerable to injection attacks. Code writing is disabled by default, you can enable it by setting `allow_insecure_coding` to `true` in `settings.js`. Ye be warned.
+Do not connect this bot to public servers with coding enabled. This project allows an LLM to write/execute code on your computer. The code is sandboxed, but still vulnerable to injection attacks. This private-server fork enables code writing by default. Set `allow_insecure_coding` to `false` in `settings.js` to disable it.
 
 # Getting Started
 ## Requirements
 
-- [Minecraft Java Edition](https://www.minecraft.net/en-us/store/minecraft-java-bedrock-edition-pc) (up to v1.21.11, recommend v1.21.6)
-- [Node.js Installed](https://nodejs.org/) (Node v18 or v20 LTS recommended. Node v24+ may cause issues with native dependencies)
-- At least one API key from a supported API provider. See [supported APIs](#model-customization). OpenAI is the default.
+- [Minecraft Java Edition](https://www.minecraft.net/en-us/store/minecraft-java-bedrock-edition-pc) (this fork targets Java 26.1, protocol 775)
+- [Node.js Installed](https://nodejs.org/) (Node 22 LTS, version 22.12 or newer)
+- An OpenAI API key for the default embedding profile and a running OpenAI-compatible local chat endpoint for Aime.
 
 > [!Important]
 > If installing node on windows, ensure you check `Automatically install the necessary tools`
@@ -33,18 +33,24 @@ Do not connect this bot to public servers with coding enabled. This project allo
 
 1. Make sure you have the requirements above.
 
-2. Download the [latest release](https://github.com/mindcraft-bots/mindcraft/releases/latest) and unzip it, or clone the repository.
+2. Clone this fork with `git clone https://github.com/corymacd/mindcraft.git`.
 
-3. Rename `keys.example.json` to `keys.json` and fill in your API keys (you only need one). The desired model is set in `andy.json` or other profiles. For other models refer to the table below.
+3. The default Aime profile uses local Qwen for chat and generated actions, and OpenAI `text-embedding-3-small` for retrieval. Create a private `.env` in the checkout and set `OPENAI_API_KEY`. Set `MINECRAFT_HOST` to your server. The local chat endpoint defaults to `http://127.0.0.1:8082/v1` with model ID `qwen4-iq4-xs`. Override these with `MINDCRAFT_CHAT_URL` and `MINDCRAFT_CHAT_MODEL` to select a running local model or adapter. Compose uses the host gateway for inference by default.
 
-4. In terminal/command prompt, run `npm install` from the installed directory
+4. In terminal/command prompt, run `npm ci --omit=optional` for headless play on 26.1
 
-5. Start a minecraft world and open it to LAN on localhost port `55916`
+5. Start a Java 26.1 server and set its host and port in `settings.js`. The defaults are `127.0.0.1` and `25565`.
 
-6. Run `node main.js` from the installed directory
+6. Run `npm run test:embeddings` for one live embedding request. Mindcraft uses embeddings to select conversation examples, coding examples and skill documentation. The embedding service receives the text being indexed or searched.
+
+7. To check login, chunks, recipes, and inventory before attaching a model, run `npm run test:26.1`. The probe uses the server in `settings.js`.
+
+8. Run `npm start` from the installed directory
 
 If you encounter issues, check the [FAQ](https://github.com/mindcraft-bots/mindcraft/blob/main/FAQ.md) or find support on [discord](https://discord.gg/mp73p35dzC). We are currently not very responsive to github issues. To run tasks please refer to [Minecollab Instructions](minecollab.md#installation)
 
+
+Prismarine Viewer 1.33.0 ships render assets through 1.21.4. On 26.1 the agent observes the world through Mineflayer. Browser rendering and camera-based vision require a viewer with 26.1 assets.
 
 # Configuration
 ## Model Customization

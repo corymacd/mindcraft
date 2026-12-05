@@ -2,6 +2,10 @@ services:
   mindcraft:
     build: .
     environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      MINECRAFT_HOST: ${MINECRAFT_HOST:-host.docker.internal}
+      MINDCRAFT_CHAT_URL: ${MINDCRAFT_CHAT_URL:-http://host.docker.internal:8082/v1}
+      MINDCRAFT_CHAT_MODEL: ${MINDCRAFT_CHAT_MODEL:-qwen4-iq4-xs}
       SETTINGS_JSON: |
         {"auto_open_ui": false}
     volumes:

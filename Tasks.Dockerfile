@@ -1,6 +1,6 @@
 # Specify a base image
 # FROM ubuntu:22.04
-FROM node:18
+FROM node:22-bookworm
 
 #Install some dependencies
 
@@ -13,12 +13,12 @@ RUN apt-get -y install python3-boto3
 RUN apt-get -y install python3-tqdm
 RUN apt-get -y install tmux
 
-RUN git clone https://github.com/mindcraft-bots/mindcraft.git /mindcraft
 WORKDIR /mindcraft
+COPY . .
 COPY ./server_data.zip /mindcraft
 RUN unzip server_data.zip
 
-RUN npm install
+RUN npm ci --omit=optional
 
 
 # Copy the rest of the application code to the working directory
@@ -36,8 +36,8 @@ RUN echo "deb https://packages.adoptium.net/artifactory/deb $(lsb_release -cs) m
 # Update package lists
 RUN apt update
 
-# Install Temurin (Adoptium) Java 21
-RUN apt install temurin-21-jdk -y
+# Install Temurin (Adoptium) Java 25
+RUN apt install temurin-25-jdk -y
 
 # Install unzip
 

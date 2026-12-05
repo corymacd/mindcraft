@@ -8,12 +8,12 @@ import { strictFormat } from '../utils/text.js';
 export class VLLM {
     static prefix = 'vllm';
     constructor(model_name, url) {
-        this.model_name = model_name;
+        this.model_name = process.env.MINDCRAFT_CHAT_MODEL || model_name;
 
         // Currently use self-hosted SGLang API for text generation; use OpenAI text-embedding-3-small model for simple embedding.
         let vllm_config = {};
-        if (url)
-            vllm_config.baseURL = url;
+        if (process.env.MINDCRAFT_CHAT_URL || url)
+            vllm_config.baseURL = process.env.MINDCRAFT_CHAT_URL || url;
         else
             vllm_config.baseURL = 'http://0.0.0.0:8000/v1';
 

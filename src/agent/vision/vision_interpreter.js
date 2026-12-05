@@ -1,15 +1,12 @@
 import { Vec3 } from 'vec3';
-import { Camera } from "./camera.js";
 import fs from 'fs';
 
 export class VisionInterpreter {
-    constructor(agent, allow_vision) {
+    constructor(agent, camera) {
         this.agent = agent;
-        this.allow_vision = allow_vision;
+        this.allow_vision = Boolean(camera);
         this.fp = './bots/'+agent.name+'/screenshots/';
-        if (allow_vision) {
-            this.camera = new Camera(agent.bot, this.fp);
-        }
+        this.camera = camera;
     }
 
     async lookAtPlayer(player_name, direction) {
